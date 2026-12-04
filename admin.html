@@ -22,10 +22,11 @@ const $=id=>document.getElementById(id);
 $("branch").innerHTML=(B.branches||[]).map(b=>`<option>${b}</option>`).join("");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function enter(){$("login").hidden=true;$("app").hidden=false;draw()}
-if(sessionStorage.getItem("adm")==="1")enter();
+
 $("go").onclick=()=>{if($("pin").value===B.adminPin){sessionStorage.setItem("adm","1");enter()}else{$("pin").value="";$("pin").placeholder="رقم غلط"}};
 $("pin").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 let cars=loadCars(),editing=null,img="";
+if(sessionStorage.getItem("adm")==="1")enter();   // بعد تعريف cars عشان مفيش خطأ ترتيب
 function draw(){$("list").innerHTML=cars.slice().sort((a,b)=>b.id-a.id).map(c=>`<div class="arow"><img src="${esc(c.img)}" alt=""><div class="t"><b>${esc(c.make)} ${esc(c.model)} ${c.year}<span class="pill ${c.sold?"s":""}">${c.sold?"مباعة":"متاحة"}</span></b><span>${c.priceOnRequest?"السعر عند الاتصال":fmt(c.price)+" جنيه"} · ${esc(c.branch||"")}</span></div><div class="act"><button class="btn sm ghost" data-a="e" data-i="${c.id}">تعديل</button><button class="btn sm" data-a="s" data-i="${c.id}">${c.sold?"إرجاع للمتاح":"تم البيع"}</button><button class="btn sm red" data-a="d" data-i="${c.id}">حذف</button></div></div>`).join("")||'<p class="help">مفيش سيارات. اضغط إضافة.</p>'}
 $("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=+b.dataset.i,c=cars.find(x=>x.id===id);
  if(b.dataset.a==="s"){c.sold=!c.sold;saveCars(cars);draw()}
