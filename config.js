@@ -7,7 +7,7 @@ window.SHOWROOM = {
   city: "ديرب نجم، الشرقية",
   whatsapp: "201000000000",            // رقم واتساب بصيغة دولية بدون + (رقم تجريبي، لازم يتغير)
   address: "ديرب نجم، محافظة الشرقية",
-  hours: "يوميًا من 10 ص إلى 10 م",
+  hours: "",
   adminPin: "1234",                    // رقم سري بسيط للوحة التحكم (للديمو فقط)
   siteUrl: "https://mahmoudelnemr94-ship-it.github.io/zayat-showroom-demo/",                         // رابط الموقع النهائي (للمعاينة عند المشاركة)
   demo: true                           // اشطب الشريط التجريبي بوضع false
