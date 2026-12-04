@@ -11,6 +11,7 @@ window.SHOWROOM = {
   whatsapp: "201270665666",            // رقم واتساب بصيغة دولية بدون +
   address: "محافظة الشرقية، مصر",
   hours: "",
+  updatedAt: "2026-12-04",               // تاريخ آخر تحديث للكتالوج (سنة-شهر-يوم). بيتغير يدوي هنا
   adminPin: "1234",                    // رقم سري بسيط للوحة التحكم (للديمو فقط)
   siteUrl: "https://mahmoudelnemr94-ship-it.github.io/zayat-showroom-demo/",                         // رابط الموقع النهائي (للمعاينة عند المشاركة)
   demo: true                           // اشطب الشريط التجريبي بوضع false

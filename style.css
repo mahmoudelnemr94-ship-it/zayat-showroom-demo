@@ -40,6 +40,10 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .info h3 small{color:var(--mut);font-weight:500;font-size:14px;margin-inline-start:6px}
 .price{color:var(--gold2);font-size:22px;font-weight:800}
 .price small{font-size:13px;font-weight:500;color:var(--mut)}
+.price.por{font-size:16px;letter-spacing:0}
+.upd{color:var(--mut);font-size:11px;letter-spacing:0;margin-top:4px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px}
+.chk input{width:auto}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13.5px;color:var(--mut)}
 .specs span b{color:var(--tx);font-weight:600}
 .note{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
