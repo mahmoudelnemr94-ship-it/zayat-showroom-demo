@@ -13,6 +13,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(10,15,25,.9);backdro
 .hero h1 em{font-style:normal;color:var(--gold2)}
 .hero h1,.hero p,.stats{position:relative}
 .hero p{color:var(--mut);margin-top:8px;max-width:480px}
+.hero .hb{color:var(--gold2);font-weight:700;font-size:15px;margin-top:10px}
 .stats{display:flex;gap:22px;margin-top:18px;color:var(--mut);font-size:13px}
 .stats b{display:block;color:var(--tx);font-size:20px}
 .filters{background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
