@@ -16,6 +16,8 @@ function applyBrand(){
   document.title = document.title.replace("{name}", B.name);
   document.querySelectorAll("[data-brand-logo]").forEach(e=>e.innerHTML=logoHTML());
   document.querySelectorAll("[data-brand-name]").forEach(e=>e.textContent=B.name);
+  document.querySelectorAll("[data-brand-alt]").forEach(e=>{if(B.nameAlt)e.textContent=B.nameAlt;else e.remove()});
+  document.querySelectorAll("[data-fb]").forEach(e=>{if(B.facebook)e.href=B.facebook;else e.remove()});
   document.querySelectorAll("[data-brand-tagline]").forEach(e=>e.textContent=B.tagline);
   document.querySelectorAll("[data-brand-city]").forEach(e=>e.textContent=B.city);
   document.querySelectorAll("[data-brand-address]").forEach(e=>e.textContent=B.address);
