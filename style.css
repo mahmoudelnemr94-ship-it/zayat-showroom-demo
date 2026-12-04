@@ -83,3 +83,5 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .gal img:first-child{grid-column:1/-1;aspect-ratio:16/9}.gal img{aspect-ratio:4/3}
 .about .lg{display:flex;align-items:center;gap:14px;margin-top:16px}.about .lg img{width:84px;height:84px;border-radius:16px;object-fit:cover}
 @media(min-width:1050px){.about{max-width:1180px;margin:auto}.hero{padding-top:230px}}
+form.f label.chk{display:flex;align-items:center;gap:8px;align-self:end;padding-bottom:9px;font-size:13px}
+form.f label.chk input{width:auto;margin:0}
