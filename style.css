@@ -29,6 +29,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .car .ph{position:relative;aspect-ratio:4/3;background:#0a0c0f;overflow:hidden}
 .car img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .car:hover img{transform:scale(1.04)}
+.tag.br{top:auto;bottom:12px;background:rgba(10,15,25,.72);font-size:11px;border-color:rgba(180,195,215,.25)}
 .tag{position:absolute;top:12px;right:12px;background:rgba(10,15,25,.8);backdrop-filter:blur(6px);padding:4px 11px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
 .car.sold img{filter:grayscale(1) brightness(.55)}
 .sold-badge{position:absolute;inset:0;display:grid;place-items:center}
