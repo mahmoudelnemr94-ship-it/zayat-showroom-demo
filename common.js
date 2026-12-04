@@ -1,0 +1,25 @@
+const B = window.SHOWROOM;
+const KEY = "showroom.cars.v1";
+function loadCars(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(window.SEED_CARS)); }
+function saveCars(c){ try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){alert("المساحة امتلأت. صغّر الصور.");} }
+function resetCars(){ localStorage.removeItem(KEY); }
+const nf = new Intl.NumberFormat("ar-EG");
+const fmt = n => nf.format(n);
+function waLink(car){
+  const t = car ? `السلام عليكم، مهتم بـ ${car.make} ${car.model} ${car.year} (${fmt(car.price)} جنيه) المعروضة عندكم.` : `السلام عليكم، عايز أستفسر عن السيارات المتاحة.`;
+  return `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(t)}`;
+}
+function logoHTML(){
+  return B.logoImage ? `<img class="logo-img" src="${B.logoImage}" alt="${B.name}">` : `<span class="logo-mark">${B.logoLetter||"م"}</span>`;
+}
+function applyBrand(){
+  document.title = document.title.replace("{name}", B.name);
+  document.querySelectorAll("[data-brand-logo]").forEach(e=>e.innerHTML=logoHTML());
+  document.querySelectorAll("[data-brand-name]").forEach(e=>e.textContent=B.name);
+  document.querySelectorAll("[data-brand-tagline]").forEach(e=>e.textContent=B.tagline);
+  document.querySelectorAll("[data-brand-city]").forEach(e=>e.textContent=B.city);
+  document.querySelectorAll("[data-brand-address]").forEach(e=>e.textContent=B.address);
+  document.querySelectorAll("[data-brand-hours]").forEach(e=>e.textContent=B.hours);
+  document.querySelectorAll("[data-wa]").forEach(e=>e.href=waLink());
+  if(B.demo){const d=document.createElement("div");d.className="demo-bar";d.textContent="نسخة تجريبية: السيارات والأسعار وهمية";document.body.prepend(d);}
+}
