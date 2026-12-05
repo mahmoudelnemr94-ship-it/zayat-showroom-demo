@@ -33,7 +33,7 @@ document.getElementById("sSold").textContent=nf.format(cars.filter(c=>c.sold).le
 cats.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;cats.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render()};
 const brs=[...new Set((B.branches&&B.branches.length?B.branches:cars.map(c=>c.branch)).filter(Boolean))];
 const bEl=document.getElementById("branch");
-bEl.innerHTML=['<button class="chip on" data-b="">كل الفروع</button>',...brs.map(b=>`<button class="chip" data-b="${esc(b)}">${esc(b)}</button>`)].join("");
+bEl.innerHTML=['<button class="chip on" data-b="">كل الفروع</button>',...brs.map(b=>`<button class="chip" data-b="${esc(b)}">${esc(b)} (${nf.format(cars.filter(c=>c.branch===b&&!c.sold).length)})</button>`)].join("");
 bEl.onclick=e=>{const x=e.target.closest(".chip");if(!x)return;br=x.dataset.b;bEl.querySelectorAll(".chip").forEach(y=>y.classList.toggle("on",y===x));render()};
 const makes=[...new Set(cars.map(c=>c.make))];
 const mk=document.getElementById("makes");
@@ -51,9 +51,10 @@ function render(){
  <div class="info"><h3>${esc(c.make)} ${esc(c.model)}<small>${c.year}</small></h3>${c.priceOnRequest?'<div class="price por">السعر عند الاتصال</div>':'<div class="price">'+fmt(c.price)+' <small>جنيه</small></div>'}<div class="upd">آخر تحديث: ${dateAr(c.updatedAt||B.updatedAt)}</div>
  <div class="specs"><span>الكيلومترات: <b>${fmt(c.km)}</b></span><span>الحركة: <b>${esc(c.trans)}</b></span><span>الوقود: <b>${esc(c.fuel)}</b></span><span>السعة: <b>${esc(c.cc)} سي سي</b></span><span>اللون: <b>${esc(c.color)}</b></span><span>الموديل: <b>${c.year}</b></span></div>
  ${c.note?`<div class="note">${esc(c.note)}</div>`:""}
- ${c.sold?'<span class="wa off">تم بيع هذه السيارة</span>':`<a class="wa" target="_blank" rel="noopener" href="${waLink(c)}">${WA}اسأل عنها على واتساب</a>`}</div></article>`).join(""):'<div class="empty">مفيش سيارات بالمواصفات دي دلوقتي. جرّب تغيّر الفلتر.<br><button class="chip on" id="resetF" style="margin-top:12px">مسح كل الفلاتر</button></div>';
+ ${c.sold?'<span class="wa off">تم بيع هذه السيارة</span>':`<a class="wa" target="_blank" rel="noopener" href="${waLink(c)}">${WA}اسأل عنها على واتساب</a><a class="wa" target="_blank" rel="noopener" href="${shareLink(c)}" style="background:transparent;border:1px solid var(--line);color:inherit;margin-top:8px">ابعتها لصاحبك</a>`}</div></article>`).join(""):'<div class="empty">مفيش سيارات بالمواصفات دي دلوقتي. جرّب تغيّر الفلتر.<br><button class="chip on" id="resetF" style="margin-top:12px">مسح كل الفلاتر</button></div>';
  const rb=document.getElementById("resetF");if(rb)rb.onclick=resetFilters;
 }
+function shareLink(c){const t=c.make+" "+c.model+" "+c.year+(c.priceOnRequest?"":" - "+fmt(c.price)+" جنيه")+" | "+B.name+"\n"+(B.siteUrl||location.href);return "https://wa.me/?text="+encodeURIComponent(t)}
 function resetFilters(){make=cat=br="";[cats,bEl,mk].forEach(w=>w.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("on",i===0)));fPrice.value=fYear.value=fTrans.value="";fSort.value="new";fHide.checked=false;render()}
 render();
 </script></body></html>
