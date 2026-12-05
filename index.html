@@ -51,7 +51,9 @@ function render(){
  <div class="info"><h3>${esc(c.make)} ${esc(c.model)}<small>${c.year}</small></h3>${c.priceOnRequest?'<div class="price por">السعر عند الاتصال</div>':'<div class="price">'+fmt(c.price)+' <small>جنيه</small></div>'}<div class="upd">آخر تحديث: ${dateAr(c.updatedAt||B.updatedAt)}</div>
  <div class="specs"><span>الكيلومترات: <b>${fmt(c.km)}</b></span><span>الحركة: <b>${esc(c.trans)}</b></span><span>الوقود: <b>${esc(c.fuel)}</b></span><span>السعة: <b>${esc(c.cc)} سي سي</b></span><span>اللون: <b>${esc(c.color)}</b></span><span>الموديل: <b>${c.year}</b></span></div>
  ${c.note?`<div class="note">${esc(c.note)}</div>`:""}
- ${c.sold?'<span class="wa off">تم بيع هذه السيارة</span>':`<a class="wa" target="_blank" rel="noopener" href="${waLink(c)}">${WA}اسأل عنها على واتساب</a>`}</div></article>`).join(""):'<div class="empty">مفيش سيارات بالمواصفات دي دلوقتي. جرّب تغيّر الفلتر.</div>';
+ ${c.sold?'<span class="wa off">تم بيع هذه السيارة</span>':`<a class="wa" target="_blank" rel="noopener" href="${waLink(c)}">${WA}اسأل عنها على واتساب</a>`}</div></article>`).join(""):'<div class="empty">مفيش سيارات بالمواصفات دي دلوقتي. جرّب تغيّر الفلتر.<br><button class="chip on" id="resetF" style="margin-top:12px">مسح كل الفلاتر</button></div>';
+ const rb=document.getElementById("resetF");if(rb)rb.onclick=resetFilters;
 }
+function resetFilters(){make=cat=br="";[cats,bEl,mk].forEach(w=>w.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("on",i===0)));fPrice.value=fYear.value=fTrans.value="";fSort.value="new";fHide.checked=false;render()}
 render();
 </script></body></html>
