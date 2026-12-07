@@ -37,7 +37,7 @@ bEl.innerHTML=['<button class="chip on" data-b="">كل الفروع</button>',..
 bEl.onclick=e=>{const x=e.target.closest(".chip");if(!x)return;br=x.dataset.b;bEl.querySelectorAll(".chip").forEach(y=>y.classList.toggle("on",y===x));render()};
 const makes=[...new Set(cars.map(c=>c.make))];
 const mk=document.getElementById("makes");
-mk.innerHTML=['<button class="chip on" data-m="">الكل</button>',...makes.map(m=>`<button class="chip" data-m="${esc(m)}">${esc(m)}</button>`)].join("");
+mk.innerHTML=['<button class="chip on" data-m="">كل الماركات</button>',...makes.map(m=>`<button class="chip" data-m="${esc(m)}">${esc(m)}</button>`)].join("");
 mk.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;make=b.dataset.m;mk.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render()};
 const ys=[...new Set(cars.map(c=>c.year))].sort((a,b)=>b-a);
 fYear.innerHTML+=ys.map(y=>`<option>${y}</option>`).join("");
