@@ -45,8 +45,7 @@ function baseFilter(c,skipBranch){
   return priceOK(c);
 }
 function drawBranchChips(){
-  const all=cars.filter(c=>baseFilter(c,true)).length;
-  bEl.innerHTML=['<button class="chip'+(br?'':' on')+'" data-b="">كل الفروع ('+nf.format(all)+')</button>',
+  bEl.innerHTML=['<button class="chip'+(br?'':' on')+'" data-b="">كل الفروع</button>',
     ...brs.map(b=>{const n=cars.filter(c=>baseFilter(c,true)&&c.branch===b).length;
       return '<button class="chip'+(br===b?' on':'')+'" data-b="'+esc(b)+'">'+esc(b)+' ('+nf.format(n)+')</button>'})].join("");
 }
